@@ -1,15 +1,15 @@
 import numpy as np
 from scipy.special import softmax
 
-# import sys
-# sys.path.append('..')
 from src.extract import extract_qkv
 from src.compress import compute_svd
 
 outputs, Q_head, K_head, V_head = extract_qkv()
-Uk, Sk, Vtk, Uv, Sv, Vtv = compute_svd(K_head, V_head)
+svd_K, svd_V = compute_svd(K_head, V_head)
+Uk, Sk, Vtk = svd_K[0]
+Uv, Sv, Vtv = svd_V[0]
 
-# 16 singular values 
+# 16 singular values
 def sv_16(Q_head, K_head, V_head, Uk, Sk, Vtk, Uv, Sv, Vtv):
     # GROUND TRUTH:
     d_k = 64

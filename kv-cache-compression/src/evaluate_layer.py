@@ -128,30 +128,10 @@ adapted_rs, attention_errors, compressed_KV_memories, full_KV_memories = compres
     Q_layers, K_layers, V_layers, svd_K, svd_V, X = 10
 )
 
-# plt.plot(adapted_rs)
-# plt.xlabel("Layers")
-# plt.ylabel("Rank")
-# plt.title("Adaptive Rank per Layer")
-# plt.show()
-
 attention_errors_4bit = quantization_experiment(Q_layers, K_layers, V_layers, per_channel="tensor")
 plt.plot(range(len(attention_errors_4bit)), attention_errors_4bit)
 plt.xlabel("Layer")
 plt.ylabel("Relative Attention Output Error")
 plt.title("4-bit Quantization Error by Layer (K,V int4)")
 plt.show()
-
-# plt.scatter(compressed_KV_memories, attention_errors, label="compressed")
-# plt.scatter(full_KV_memories, [0]*len(full_KV_memories), label="full")
-# plt.xlabel("Storage (bytes)")
-# plt.ylabel("Relative Attention Error")
-# plt.title("Adaptive Rank: Error vs Storage")
-# plt.legend()
-# plt.show()
-
-# plt.plot(range(len(attention_errors)), attention_errors)
-# plt.xlabel("Layer")
-# plt.ylabel("Attention Error SSE")
-# plt.title("Adapted Rank Compressibility by Layer")
-# plt.show()
 
