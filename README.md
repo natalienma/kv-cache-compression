@@ -24,6 +24,7 @@ Alternatively, in decode (the generation of tokens), the stored K and V matrices
 ---
 ## Memory-Error Tradeoff
 <img width="635" height="474" alt="Screenshot 2026-03-14 at 4 27 38 PM" src="https://github.com/user-attachments/assets/3ee02b2e-8218-4862-a56a-c4e27a11906b" />
+
 As expected, error increases as we use less storage for singular value approximation.
 
 Reconstruction error increases monotonically as rank r decreases, consistent with the **Eckart–Young theorem**. This curve defines the Pareto frontier between compression ratio and approximation quality, and can be used to select a rank budget given an acceptable error threshold.
