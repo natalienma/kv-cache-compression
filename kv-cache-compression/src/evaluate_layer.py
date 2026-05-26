@@ -10,9 +10,6 @@ except ImportError:  # pragma: no cover
     from extract import extract_qkv
     from compress import compute_svd
 
-outputs, Q_layers, K_layers, V_layers = extract_qkv()
-svd_K, svd_V = compute_svd(K_layers, V_layers)
-
 def quantize_dequantize_int4(x: np.ndarray, *, per_channel: str = "tensor", eps: float = 1e-12):
     """
     Symmetric uniform int4 quantization with dequantization.
@@ -124,14 +121,18 @@ def compression_experiment(Q_layers, K_layers, V_layers, svd_K, svd_V, X = 15):
 
     return adapted_rs, attention_errors, compressed_KV_memories, full_KV_memories
 
-adapted_rs, attention_errors, compressed_KV_memories, full_KV_memories = compression_experiment(
-    Q_layers, K_layers, V_layers, svd_K, svd_V, X = 10
-)
+if __name__ == "__main__":
+    outputs, Q_layers, K_layers, V_layers = extract_qkv()
+    svd_K, svd_V = compute_svd(K_layers, V_layers)
 
-attention_errors_4bit = quantization_experiment(Q_layers, K_layers, V_layers, per_channel="tensor")
-plt.plot(range(len(attention_errors_4bit)), attention_errors_4bit)
-plt.xlabel("Layer")
-plt.ylabel("Relative Attention Output Error")
-plt.title("4-bit Quantization Error by Layer (K,V int4)")
-plt.show()
+    adapted_rs, attention_errors, compressed_KV_memories, full_KV_memories = compression_experiment(
+        Q_layers, K_layers, V_layers, svd_K, svd_V, X=10
+    )
+
+    attention_errors_4bit = quantization_experiment(Q_layers, K_layers, V_layers, per_channel="tensor")
+    plt.plot(range(len(attention_errors_4bit)), attention_errors_4bit)
+    plt.xlabel("Layer")
+    plt.ylabel("Relative Attention Output Error")
+    plt.title("4-bit Quantization Error by Layer (K,V int4)")
+    plt.show()
 
