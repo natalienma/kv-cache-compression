@@ -1,28 +1,28 @@
 from transformers import AutoTokenizer, AutoModel
 
-tokenizer = AutoTokenizer.from_pretrained("bert-base-uncased")
-model = AutoModel.from_pretrained("bert-base-uncased")
-
 def extract_qkv():
+    tokenizer = AutoTokenizer.from_pretrained("bert-base-uncased")
+    model = AutoModel.from_pretrained("bert-base-uncased")
+
     Q_matrices = []
     K_matrices = []
     V_matrices = []
 
     def hook_Q(module, input, output):
-        Q_matrices.append(output) 
+        Q_matrices.append(output)
 
     def hook_K(module, input, output):
         K_matrices.append(output)
 
     def hook_V(module, input, output):
-        V_matrices.append(output)  
+        V_matrices.append(output)
 
-    for i in range(12):    
+    for i in range(12):
         model.encoder.layer[i].attention.self.query.register_forward_hook(hook_Q)
         model.encoder.layer[i].attention.self.key.register_forward_hook(hook_K)
         model.encoder.layer[i].attention.self.value.register_forward_hook(hook_V)
 
-    inputs = tokenizer("the quick brown fox jumped over the lazy dog" * 20,  return_tensors ="pt")
+    inputs = tokenizer("the quick brown fox jumped over the lazy dog" * 20, return_tensors="pt")
     K_matrices.clear() 
     V_matrices.clear()
     Q_matrices.clear() 

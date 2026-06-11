@@ -1,0 +1,19 @@
+[project]
+name = "kv-cache-compression"
+version = "0.1.0"
+description = "KV cache compression experiments: SVD and INT4 quantization on bert-base-uncased"
+requires-python = ">=3.10"
+dependencies = [
+    "numpy",
+    "scipy",
+    "transformers",
+    "matplotlib",
+    "torch",
+]
+
+[project.optional-dependencies]
+carbon = ["codecarbon"]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.backends.legacy:build"

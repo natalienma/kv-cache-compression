@@ -1,5 +1,43 @@
-# How KV Cache Size Affects Batching and Cost 
+# How KV Cache Size Affects Batching and Cost
 *and how compression techniques like SVD/quantization help*
+
+---
+
+## Reproducing the Results
+
+All experiments run on `bert-base-uncased` (downloaded automatically from HuggingFace). No GPU required — CPU is sufficient.
+
+**Setup**
+
+```bash
+cd compression
+pip install -e .
+```
+
+**Run the full report** (SVD + INT4 analysis, cost tables, HBM capacity estimates):
+
+```bash
+python report.py
+```
+
+**Run the SVD compression demo** (plots error vs. rank and error vs. memory):
+
+```bash
+python main.py
+```
+
+**Run the rank-16 tradeoff script** (single-head, layer 0):
+
+```bash
+python -m experiments.compression_tradeoff
+```
+
+**Optional — carbon footprint tracking:**
+
+```bash
+pip install codecarbon
+python report.py   # carbon section auto-enables
+```
 
 ---
 During inference, there are two limiting factors built into the hardware: compute and memory. The compute bottleneck is characterised by the maximum operating speed (FLOPs/s) of a system, while bandwidth is the speed at which the system can pull from memory (bytes/s). When the ratio of the two surpasses ~600 FLOPs/byte, we are "compute bound" and have reached the peak performance, or ridge point, of the hardware. Under this ridge point, we are "bandwidth bound."
