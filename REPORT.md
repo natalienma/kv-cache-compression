@@ -1,15 +1,11 @@
-========================================================================
   KV CACHE COMPRESSION — INFERENCE ECONOMICS REPORT
-========================================================================
 
   Model   :  bert-base-uncased
   Config  :  12 layers · 12 heads · head_dim = 64
   Seq len :  182 tokens  (benchmark: "the quick brown fox…" × 20)
   Dtype   :  float32  (4 bytes / element)
 
-========================================================================
   1.  SVD COMPRESSION  (adaptive rank, error threshold ≤ 10 %)
-========================================================================
 
   Storage formulas (one head, rank r, s = seq_len = 182, d = 64):
 
@@ -52,9 +48,7 @@
        A100 SXM4        2.00  $2.00  $   0.0205  $     0.0130  $    0.0075      36.4%
             A10G        0.60  $0.75  $   0.0256  $     0.0163  $    0.0093      36.4%
 
-========================================================================
   2.  INT4 QUANTIZATION  (symmetric, tensor-wise, group_size = 128)
-========================================================================
 
   Storage formulas:
 
@@ -95,9 +89,7 @@
        A100 SXM4        2.00  $2.00  $   0.0205  $     0.0027  $    0.0178      86.7%
             A10G        0.60  $0.75  $   0.0256  $     0.0034  $    0.0222      86.7%
 
-========================================================================
   3.  COMBINED: SVD + INT4
-========================================================================
 
   Stack SVD (reduce rank) then INT4 (quantize the low-rank factors):
 
@@ -120,9 +112,7 @@
        A100 SXM4        2.00  $2.00  $   0.0205  $   0.0130  $   0.0027  $   0.0017  $   0.0187 (92%)
             A10G        0.60  $0.75  $   0.0256  $   0.0163  $   0.0034  $   0.0022  $   0.0234 (92%)
 
-========================================================================
   4.  HBM KV-CACHE CAPACITY  (H100 SXM5, 80 GB)
-========================================================================
 
   Assumption: 50 % of 80 GB HBM allocated to KV cache
   KV budget  :  40 GB
@@ -134,9 +124,7 @@
     INT4        22,444 sequences  (7.5× baseline)
     SVD+INT4    35,281 sequences  (11.8× baseline)
 
-========================================================================
   5.  CARBON FOOTPRINT  (CodeCarbon)
-========================================================================
 
   Scope: model load + SVD experiment + INT4 experiment (single run)
 
@@ -146,5 +134,3 @@
   Note: CodeCarbon estimates grid carbon intensity from IP geolocation.
   For reproducibility, set CODECARBON_COUNTRY_ISO_CODE or
   CODECARBON_REGION env vars to pin a specific grid.
-
-========================================================================

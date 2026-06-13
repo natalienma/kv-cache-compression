@@ -40,6 +40,7 @@ python report.py   # carbon section auto-enables
 ```
 
 ---
+
 During inference, there are two limiting factors built into the hardware: compute and memory. The compute bottleneck is characterised by the maximum operating speed (FLOPs/s) of a system, while bandwidth is the speed at which the system can pull from memory (bytes/s). When the ratio of the two surpasses ~600 FLOPs/byte, we are "compute bound" and have reached the peak performance, or ridge point, of the hardware. Under this ridge point, we are "bandwidth bound."
 
 <img width="446" height="339" alt="Screenshot 2026-05-26 at 10 34 53 AM" src="https://github.com/user-attachments/assets/412ddea6-4e46-4a60-ab34-64d95cb5d898" />
