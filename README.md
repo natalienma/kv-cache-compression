@@ -1,4 +1,5 @@
 # How KV Cache Size Affects Batching and Cost
+## See Substack Version: [Effects of KV Cache SVD and Quantization on KV Cache Size and Inference Cost](https://substack.com/home/post/p-201085540)
 *and how compression techniques like SVD/quantization help*
 
 ---
