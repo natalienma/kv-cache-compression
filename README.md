@@ -5,8 +5,7 @@
 ---
 
 ## Reproducing the Results
-
-All experiments run on `bert-base-uncased` (downloaded automatically from HuggingFace). No GPU required — CPU is sufficient.
+No GPU required — CPU is sufficient.
 
 **Setup**
 
