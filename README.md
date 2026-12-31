@@ -8,8 +8,9 @@
 | **Compressed and evaluated** | `bert-base-uncased`: the key and value matrices of attention head 0 in each of the 12 layers. Totals are scaled to all 12 heads. |
 | **Error** | Relative difference between the full and compressed **attention outputs**, `‖Δattn‖ / ‖attn‖₂`. SVD rank is chosen per layer to keep this under 10%. INT4 error is measured but not bounded. |
 | **Not measured** | Downstream task accuracy, or the error of SVD and INT4 applied together. |
-| **Llama 3 70B** | Used only in a worked memory example below. No Llama model was compressed. |
- 
+
+BERT is an encoder, so it does not keep a KV cache during generation. It serves here as a small testbed for how well key and value matrices compress.
+
 ---
  
 ## Reproducing the Results
