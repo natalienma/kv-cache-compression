@@ -1,14 +1,11 @@
-# How KV Cache Size Affects Batching and Cost
-### and how compression techniques like SVD/quantization help
+# How KV Cache Compression with SVD/Quantization Affects Token Cost
 *See Substack Version: [Effects of SVD and Quantization on KV Cache Size/Inference Cost](https://substack.com/home/post/p-201085540)*
----
- 
+
+--- 
 ## Scope
- 
 | | |
 |---|---|
 | **Compressed and evaluated** | The key and value matrices of attention head 0 in each of the 12 layers. Totals are scaled to all 12 heads. |
-| **Input** | One 182-token sequence: "the quick brown fox jumped over the lazy dog" repeated 20 times ([`extract.py`](compression/src/extract.py)). Repeated text may be easier to compress than natural text. |
 | **Error** | Relative difference between the full and compressed **attention outputs**, `‖Δattn‖ / ‖attn‖₂`. SVD rank is chosen per layer to keep this under 10%. INT4 error is measured but not bounded. |
 | **Not measured** | Downstream task accuracy, or the error of SVD and INT4 applied together. |
  
